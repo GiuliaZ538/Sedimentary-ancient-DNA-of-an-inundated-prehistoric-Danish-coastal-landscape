@@ -3,7 +3,7 @@
 #During analysis, these commands were executed across samples in loops via SLURM (sbatch).
 
 SAMPLE="sample_id"
-DB= "reference_db"
+DB="reference_db"
 #1.Adapter trimming and quality filtering of raw demultiplexed reads 
 fastp  -i ${SAMPLE}_R1.fastq.gz -I ${SAMPLE}_R2.fastq.gz -m --merged_out ${SAMPLE}.trim.fastq -V --detect_adapter_for_pe -D --dup_calc_accuracy 5 -g -x -q 30 -e 25 -l 30 -y -c -p -h ${i}.fastp.report.html -w 8
 
@@ -53,7 +53,7 @@ samtools merge -n -f ${SAMPLE}.merged.sam.gz ${SAMPLE}.*.sort.bam -@ 10
 #compress header
 /metaDMG-cpp/misc/compressbam --threads 20 --input ${SAMPLE}.merged.sam.gz --output ${SAMPLE}.comp.bam &> ${SAMPLE}.merged.compressed.log.txt
 
-#4.Extract microbial reads from eukaryotic bam files
+#4. Extract microbial reads from eukaryotic bam files
 samtools view -h ${SAMPLE}.comp.bam | grep -v -F -f ${SAMPLE}.bact_reads_all.txt | samtools view -@ 10 -b -o ${SAMPLE}.no_bact.bam
 
 #5.Taxonomic classification and damage estimation with metaDMG
