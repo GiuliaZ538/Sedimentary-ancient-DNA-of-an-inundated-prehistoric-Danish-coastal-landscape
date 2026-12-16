@@ -4,8 +4,6 @@ library(corrplot)
 
 #load files
 data <- read.csv ("data/metaDMG_euk100_norm.csv")
-X_data <- readRDS("data/X_data.rds")
-
 ####################X_data
 #loqd variable tables
 seaL <- read.csv("data/seaL.csv")
