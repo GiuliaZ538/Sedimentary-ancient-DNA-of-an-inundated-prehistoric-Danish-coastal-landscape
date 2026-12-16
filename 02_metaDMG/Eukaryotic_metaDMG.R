@@ -503,5 +503,3 @@ final_plotb <- (plotAc | plotBc) +
 png(file = "AU_dmg_summary_byCategory.png", width = 10, height = 10, units = "in", res = 600)
 print(final_plotb)
 dev.off()
-
-metaDMG_norm <- read.csv("~/Documents/COPENHAGEN/PROGETTO/SEACHANGE/CORES_AARHUS/AU_24/Data_processing/Last_AGG/AU23_24_cores/AU_metaDMG_damaged_euk100_normalized.csv")
